@@ -1,1 +1,32 @@
-{"id":"DEMO-01","task":"content","food":false,"need_video":true,"assets":{"blog":"B01","video":"V01","images":"I01"},"approved_versions":{"FB":"F2","IG":"I2","Threads":"T2"},"receipts":{"FB":{"url":"demo:FB","backup":"B2","readback":"F2","log":"L2"},"IG":{"url":"demo:IG"},"Threads":{"url":"demo:T","backup":"B3","readback":"T1","log":"L3"}}}
+{
+  "id": "DEMO-01",
+  "task": "content",
+  "need_video": true,
+  "assets": {
+    "blog": "B01",
+    "video": "V01",
+    "images": "I01"
+  },
+  "approved_versions": {
+    "FB": "F2",
+    "IG": "I2",
+    "Threads": "T2"
+  },
+  "receipts": {
+    "FB": {
+      "url": "demo:FB",
+      "backup": "B2",
+      "readback": "F2",
+      "log": "L2"
+    },
+    "IG": {
+      "url": "demo:IG"
+    },
+    "Threads": {
+      "url": "demo:T",
+      "backup": "B3",
+      "readback": "T1",
+      "log": "L3"
+    }
+  }
+}

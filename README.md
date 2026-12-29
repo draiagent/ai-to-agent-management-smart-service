@@ -1,8 +1,8 @@
-# 智能管理與智慧客服｜VAE v0.1.0
+# 智能管理與智慧客服｜VAE v0.2.0
 
 益力康生技永續智能研究院
 
-**智能管理管內容，智慧客服管客戶。** 先跑一個粉專。Agent 共用核准知識與成品，依需求讀取 GitHub 專案。Python 工具負責分流、核對來源和整理證據，沒有發文、回覆或讀取客戶帳號的功能。
+**智能管理管內容，智慧客服管客戶。** 先跑一個粉專。Agent 共用核准知識與成品，只補缺少的內容。Python 工具負責任務分流、交接與證據核對，沒有發文、回覆或讀取客戶帳號的功能。
 
 ```mermaid
 flowchart TD
@@ -19,25 +19,47 @@ flowchart TD
 
 | [VAC-01 啟動](docs/VAC-01.md) | [VAC-02 智能管理](docs/VAC-02.md) | [VAC-03 智慧客服](docs/VAC-03.md) |
 |---|---|---|
-| 任務、權限、成本 | 一案三版，逐平台驗收 | 四個管道，逐管道驗證 |
+| 任務、權限、成本 | 一案三版，逐平台驗收 | LINE 與 WhatsApp 分流 |
 
 ## Agent 快速開始
 
-讀取 [SKILL.md](SKILL.md) 與 [七項技能對照](docs/VSC.md)。以 Python 3.10 以上在專案根目錄執行，僅需標準函式庫。
+讀取 [SKILL.md](SKILL.md) 與 [相關專案連結](docs/VSC.md)。以 Python 3.10 以上在專案根目錄執行，僅需標準函式庫。
 
 ```sh
 python hub.py examples/content.json
 python hub.py examples/service.json
+python hub.py examples/line.json
+python hub.py examples/whatsapp.json
 python -m unittest -v
 ```
 
-加上 `--fetch` 會連線 GitHub 下載本次所需的文字入口，按 [固定版本清單](sources.json) 核對後快取。無法連線可改由 GitHub 連接器讀取同一版本。文件供 Agent 閱讀，不自動執行外部程式。
+本版離線運作，已移除舊版的自動下載參數與來源清單。外部倉庫僅保留連結，不必安裝或複製。省額度靠成品重用、FAQ 優先與缺件補做。
+
+## 智慧客服交接
+
+| 管道 | 一般問題未命中 FAQ | 執行邊界 |
+|---|---|---|
+| LINE | LineBiz → Gemini | 交既有環境擬稿 |
+| WhatsApp | Muse AI | 交既有環境擬稿 |
+| Messenger、IG 私訊 | 轉真人 | 待各自驗證 |
+
+高風險或未知意圖一律先轉真人。表列為既有接入方式，本庫不含平台憑證或實際發送功能。
+
+## 相關專案
+
+[長影片轉社群文章](https://github.com/draiagent/ai-to-agent-yt-social) · [簡報轉動畫影片](https://github.com/draiagent/ai-to-agent-slide-to-video) · [獨立驗收](https://github.com/draiagent/ai-to-agent-output-review) · [LINE 官方帳號](https://github.com/draiagent/ai-to-agent-linebiz) · [品牌視覺](https://github.com/draiagent/ai-to-agent-visual-style-agent)
+
+## 實作成果
+
+圖文社群 · [Facebook](https://www.facebook.com/dr.aiagent?locale=zh_TW) · [Instagram](https://www.instagram.com/dr.aiagent/) · [Threads](https://www.threads.com/@dr.aiagent)
+
+動畫影片 · [案例一](https://www.youtube.com/watch?v=8eGDAllw6UE) · [案例二](https://www.youtube.com/watch?v=cOFRGfUjOW0&t=13s)
 
 範例已有圖文網誌、圖片與動畫影片，僅需準備社群文案及審查。示範回執為虛構，FB 欄位一致，IG 待補證，Threads 版本不符。客服範例為 LINE 客訴，直接轉真人。
 
 ## 實作界線
 
-既有網誌及動畫以內部成品 ID 交接，陳董語音沿用私有 Fish Voice 技能。沒有登錄網誌或語音的公開程式入口。LINE 與影片倉庫是設計文件。生產環境須另接已授權的實作，核准、實際讀回、權限驗證均由外部執行環境負責。示範不能視為上線驗收。
+以私有成品 ID 交接。外部環境負責權限與真人核准，發布後逐平台核對實際版本、網址及備份。範例只示範流程。
 
 [驗收與交接](docs/verify.md) · [版本](CHANGELOG.md) · [參與方式](CONTRIBUTING.md) · [權利聲明](LICENSE)
 

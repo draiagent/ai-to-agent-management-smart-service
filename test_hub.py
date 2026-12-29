@@ -1,23 +1,31 @@
-from hub import *
 import unittest
+from hub import ROOT, json, plan, evidence
+
 class Tests(unittest.TestCase):
-    def test_content(self):
+    def test_reuse(self):
         j=json.loads((ROOT/'examples/content.json').read_text())
         r=plan(j)
-        self.assertEqual(r['sources'],['cost','social','review'])
+        self.assertEqual(r['todo'],['依既有網誌分版','獨立審查與人工核准'])
         self.assertFalse(r['publish'])
         self.assertEqual(list(evidence(j['approved_versions'],j['receipts']).values()),['欄位一致，待 Duet 核實','待補證','版本不符'])
-        j.update(assets={},food=True)
-        self.assertEqual(plan(j)['sources'],['cost','social','visual','video','food','review'])
-    def test_service(self):
-        for channel in ['LINE','Messenger','IG','WhatsApp']:
-            j=dict(task='service',channel=channel,approved_faq_id='Q1')
-            for risk in (None,'complaint','medical','price','personal','dosage'):
-                self.assertEqual(plan(dict(j,risk=risk))['route'],'轉真人')
-            j.update(risk='routine')
-            self.assertIn('FAQ',plan(j)['route'])
-            del j['approved_faq_id']
+    def test_missing(self):
+        j=dict(task='content',id='demo',need_video=True,receipts={'IG':{}})
+        self.assertIn('補影片成品',plan(j)['todo'])
+        self.assertIn('勿重送',plan(j)['platforms']['IG'])
+    def test_channels(self):
+        for channel,target in [('LINE','LineBiz → Gemini'),('WhatsApp','Muse AI')]:
+            j=dict(task='service',channel=channel,risk='routine')
+            self.assertEqual(plan(j)['draft_target'],target)
             self.assertFalse(plan(j)['send'])
-            self.assertIn('AI',plan(j)['route'])
-    def test_changed_source(self):
-        with self.assertRaises(ValueError):verify(b'changed',sources['social']['sha'])
+            j['approved_faq_id']='Q1'
+            self.assertIsNone(plan(j)['draft_target'])
+            self.assertIn('FAQ',plan(j)['route'])
+    def test_risk(self):
+        for channel in ['LINE','WhatsApp','Messenger','IG']:
+            for risk in (None,'complaint','medical','price','personal','dosage'):
+                r=plan(dict(task='service',channel=channel,approved_faq_id='Q1',risk=risk))
+                self.assertEqual(r['route'],'轉真人')
+                self.assertIsNone(r['draft_target'])
+    def test_pending(self):
+        for channel in ['Messenger','IG']:
+            self.assertIn('轉真人',plan(dict(task='service',channel=channel,risk='routine'))['route'])
