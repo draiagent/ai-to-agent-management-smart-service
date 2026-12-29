@@ -1,8 +1,20 @@
-# 智能管理與智慧客服｜VAE v0.2.0
+# 智能管理與智慧客服｜VAE v0.3.0
 
 益力康生技永續智能研究院
 
 **智能管理管內容，智慧客服管客戶。** 先跑一個粉專。Agent 共用核准知識與成品，只補缺少的內容。Python 工具負責任務分流、交接與證據核對，沒有發文、回覆或讀取客戶帳號的功能。
+
+[工程架構](docs/architecture.md) · [五張圖卡說明](docs/cards.md) · [Agent 操作入口](SKILL.md)
+
+<p align="center">
+  <a href="cards/01-VAE.png"><img src="cards/01-VAE.png" width="500" alt="VAE 自動化智能知識系統"></a>
+</p>
+
+<table><tr><th width="25%">VAD<br>任務拆解</th><th width="25%">VAC-01<br>專案啟動</th><th width="25%">VAC-02<br>智能管理</th><th width="25%">VAC-03<br>智慧客服</th></tr><tr><td><a href="cards/02-VAD.png"><img src="cards/02-VAD.png" width="100%" alt="任務拆解"></a></td><td><a href="cards/03-VAC-01.png"><img src="cards/03-VAC-01.png" width="100%" alt="專案啟動"></a></td><td><a href="cards/04-VAC-02.png"><img src="cards/04-VAC-02.png" width="100%" alt="智能管理"></a></td><td><a href="cards/05-VAC-03.png"><img src="cards/05-VAC-03.png" width="100%" alt="智慧客服"></a></td></tr></table>
+
+點選圖卡查看原圖。先用 VAD 分流，再依 VAC-01 確認資源，最後選擇內容或客服流程。
+
+## 工程架構
 
 ```mermaid
 flowchart TD
